@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="sk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospodárska politika štátu</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme="light"]{--bg:#FFF8EE;--ink:#1B2E22;--card:#fff;--mint:#4CB77B;--aqua:#CFE8D5;--lemon:#F6D365;--coral:#F28B82;--onc:#1B2E22;--tbg:#B3261E;--tfg:#FFF8EE;--dbg:#0F3D2A;--dfg:#FFF8EE;--l1:#1F7A4D;--l2:#B3261E;--bw:3px}
+:root[data-theme="dark"]{--bg:#0D2B1E;--ink:#FFF3E0;--card:#164A33;--mint:#4CB77B;--aqua:#CFE8D5;--lemon:#F6D365;--coral:#F28B82;--onc:#0D2B1E;--tbg:#7A1620;--tfg:#FFF3E0;--dbg:#07170F;--dfg:#FFF3E0;--l1:#6FD39C;--l2:#FF8A80;--bw:3px}
+:root[data-theme="contrast"]{--bg:#FFFFFF;--ink:#000000;--card:#FFFFFF;--mint:#00D26A;--aqua:#BFE9CF;--lemon:#FFD400;--coral:#FF9A9A;--onc:#000000;--tbg:#C00000;--tfg:#FFFFFF;--dbg:#000000;--dfg:#FFFFFF;--l1:#006B3C;--l2:#C00000;--bw:5px}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;padding:10vh 7vw 12vh;flex-direction:column;justify-content:center;gap:2.6vh}
+.slide.on{display:flex}
+h1{font-size:clamp(3rem,8.5vw,7rem);font-weight:800;line-height:.98;letter-spacing:-.03em}
+h2{font-size:clamp(1.9rem,4.2vw,3.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+p,li{font-size:clamp(1.1rem,1.8vw,1.5rem);line-height:1.4;max-width:52ch}
+.grid{display:grid;gap:1.6vw;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{border-radius:22px;padding:2vh 1.5vw;background:var(--card);border:var(--bw) solid var(--ink)}
+.card h3{font-size:clamp(1.2rem,2vw,1.7rem);margin-bottom:.6vh}
+.card p{font-size:clamp(1rem,1.45vw,1.25rem)}
+.c1,.c2,.c3,.c4{color:var(--onc);border-color:var(--onc)}
+:root[data-theme="dark"] .c1,:root[data-theme="dark"] .c2,:root[data-theme="dark"] .c3,:root[data-theme="dark"] .c4{border-color:var(--ink)}
+.c1{background:var(--mint)}.c2{background:var(--lemon)}.c3{background:var(--aqua)}.c4{background:var(--coral)}
+.title{background:var(--tbg);color:var(--tfg)}
+.title p{font-size:clamp(1.2rem,2.4vw,2rem);max-width:32ch;font-weight:600}
+.blob{position:absolute;border-radius:50%;z-index:0}
+.slide>*{position:relative;z-index:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+.two svg{width:100%;max-height:58vh}
+.dark{background:var(--dbg);color:var(--dfg)}
+.pill{display:inline-block;padding:.5em 1.1em;border-radius:99px;font-weight:600;font-size:clamp(1rem,1.6vw,1.3rem);margin:.3em .4em .3em 0;background:var(--lemon);color:var(--onc)}
+.q{border-left:10px solid var(--coral);padding-left:1.4vw;font-weight:600}
+.tag{font-weight:800;font-size:clamp(1rem,1.5vw,1.2rem);letter-spacing:.08em;text-transform:uppercase;color:var(--l2)}
+.gf{fill:var(--card);stroke:var(--ink);stroke-width:var(--bw)}
+.gi{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:8 6}
+.gr{fill:var(--lemon);fill-opacity:.75;stroke:var(--l2);stroke-width:5;stroke-linejoin:round}
+.gd{stroke:var(--ink);stroke-width:1.5;opacity:.5}
+.gt{fill:var(--ink);font-weight:700}
+.bar{position:fixed;left:0;bottom:0;height:8px;background:var(--coral);transition:width .3s;z-index:5}
+.nav{position:fixed;right:3vw;bottom:2.5vh;display:flex;gap:10px;z-index:5;align-items:center;color:var(--ink)}
+.nav.ond{color:var(--dfg)}
+.nav span{font-weight:600}
+.nav button{width:48px;height:48px;border-radius:50%;border:var(--bw) solid var(--ink);background:var(--lemon);color:var(--onc);font-size:1.3rem;cursor:pointer;font-family:inherit}
+.nav button:hover{background:var(--mint)}
+.theme{position:fixed;top:calc(2vh + env(safe-area-inset-top,0px));right:3vw;z-index:6;display:flex;border:var(--bw) solid var(--ink);border-radius:99px;overflow:hidden;background:var(--card)}
+.theme button{font:inherit;font-weight:600;font-size:clamp(.85rem,1.2vw,1.05rem);padding:.55em 1em;border:0;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.theme button[aria-pressed="true"]{background:var(--lemon);color:var(--onc)}
+.theme button:hover{text-decoration:underline}
+:root[data-theme="dark"] .theme button[aria-pressed="true"]{background:var(--mint)}
+:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+:root[data-theme="contrast"] :focus-visible{outline-color:#000}
+@media(max-width:700px){.two{grid-template-columns:1fr}.slide{overflow:auto;justify-content:flex-start}.theme button span{display:none}}
+.title,.dark{overflow:hidden}
+.sf{opacity:.55;font-size:clamp(1.5rem,3vw,3rem);animation:fall 10s linear infinite}
+.slide>.sf{position:absolute;top:-8vh}
+@keyframes fall{to{transform:translateY(115vh) rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){.sf{animation:none;top:10vh}}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:1vw}
+.chain .card{flex:1;min-width:150px}
+.arr{align-self:center;font-size:2rem;font-weight:800}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+.two2 li{max-width:none;margin-left:1.2em}
+@media(max-width:700px){.two2{grid-template-columns:1fr}}
+.gh{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.gc{fill:var(--mint);fill-opacity:.7;stroke:var(--l1);stroke-width:5;stroke-linejoin:round}
+.two2 svg{width:100%;max-height:50vh}
+.src{font-size:clamp(.85rem,1.1vw,1rem);opacity:.85;max-width:none}
+</style>
+</head>
+<body>
+
+<div class="theme" role="group" aria-label="Farebná téma (kláves T)">
+  <button data-t="light" aria-pressed="true">&#9728; <span>Svetlá</span></button>
+  <button data-t="dark" aria-pressed="false">&#9790; <span>Tmavá</span></button>
+  <button data-t="contrast" aria-pressed="false">&#9680; <span>Kontrast</span></button>
+</div>
+
+<section class="slide on title">
+  <div class="blob" style="width:40vw;height:40vw;background:var(--lemon);right:-8vw;top:-10vw;opacity:.9"></div>
+  <div class="blob" style="width:20vw;height:20vw;background:var(--aqua);right:12vw;bottom:-6vw"></div>
+  <h1>🎄 Hospodárska politika štátu</h1>
+  <p>Ciele a nástroje: ako štát ovplyvňuje ekonomiku.</p>
+<span class="sf" style="left:8vw;animation-delay:-0s">❄</span><span class="sf" style="left:30vw;animation-delay:-4s">❄</span><span class="sf" style="left:55vw;animation-delay:-7s">❄</span><span class="sf" style="left:78vw;animation-delay:-2s">❄</span><span class="sf" style="left:92vw;animation-delay:-6s">❄</span></section>
+
+<section class="slide">
+  <p class="tag">1. hodina</p>
+  <h2>Prečo štát zasahuje do ekonomiky?</h2>
+  <p>Trh vie koordinovať množstvo rozhodnutí, ale nevyrieši všetko.</p>
+  <div class="grid">
+    <div class="card c1"><h3>Monopoly</h3><p>Bez pravidiel môže jedna firma diktovať ceny.</p></div>
+    <div class="card c2"><h3>Verejné statky</h3><p>Cesty, školy a nemocnice si trh nezaplatí sám.</p></div>
+    <div class="card c3"><h3>Nerovnosti</h3><p>Chudoba a rozdiely medzi regiónmi.</p></div>
+    <div class="card c4"><h3>Prostredie</h3><p>Znečistenie nikto nezaplatí z vlastného vrecka.</p></div>
+  </div>
+  <p class="q">Znamená viac zásahov automaticky lepšiu ekonomiku? Nie. Zásahy majú aj náklady.</p>
+</section>
+
+<section class="slide">
+  <h2>Čo je hospodárska politika?</h2>
+  <p>Súbor cieľov, rozhodnutí, opatrení a nástrojov, ktorými verejné inštitúcie ovplyvňujú ekonomiku, aby bola stabilná, rástla a napĺňala potreby spoločnosti.</p>
+  <div class="grid">
+    <div class="card c1"><h3>Vláda</h3><p>Rozpočet, dane, investície, politika zamestnanosti.</p></div>
+    <div class="card c2"><h3>Národná rada</h3><p>Prijíma zákony a schvaľuje štátny rozpočet.</p></div>
+    <div class="card c3"><h3>ECB a NBS</h3><p>Menová politika eura v rámci Eurosystému.</p></div>
+    <div class="card c4"><h3>Ďalší</h3><p>Úrady práce, regulátori, samosprávy.</p></div>
+  </div>
+  <p class="q">Vláda SR nerozhoduje o úrokových sadzbách eura. Tie určuje ECB pre celú eurozónu.</p>
+</section>
+
+<section class="slide">
+  <h2>Štyri hlavné ciele</h2>
+  <div class="grid">
+    <div class="card c1"><h3>Ekonomický rast</h3><p>Rast reálneho HDP, teda produkcie očistenej o zmeny cien.</p></div>
+    <div class="card c2"><h3>Cenová stabilita</h3><p>Nízka a predvídateľná inflácia. ECB cieli na 2 % v strednodobom horizonte.</p></div>
+    <div class="card c3"><h3>Vysoká zamestnanosť</h3><p>Kto chce a môže pracovať, nájde si prácu.</p></div>
+    <div class="card c4"><h3>Vonkajšia rovnováha</h3><p>Udržateľné vzťahy so zahraničím, napríklad bežný účet.</p></div>
+  </div>
+  <p class="q">HDP môže rásť, aj keď niektoré domácnosti chudobnejú. Meria objem, nie spravodlivosť rozdelenia.</p>
+</section>
+
+<section class="slide">
+<h2>A. Ekonomický rast</h2><p>Zvyšovanie objemu produkcie tovarov a služieb. Sleduje sa rast reálneho HDP, ktorý je očistený od zmien cien.</p><div class="grid"><div class="card c1"><h3>Príklad</h3><p>Štát investuje do ciest: stavebníctvo dostane zákazky a lepšia doprava neskôr zníži náklady firiem.</p></div><div class="card c2"><h3>Vplyv na ľudí</h3><p>Rast neznamená, že sa zlepší situácia každého človeka.</p></div><div class="card c3"><h3>Otázka</h3><p>Môže HDP rásť, aj keď niektoré domácnosti chudobnejú? Áno, HDP nemeria rozdelenie.</p></div></div>
+</section>
+
+<section class="slide">
+<h2>B. Cenová stabilita</h2><p>Nízka a predvídateľná inflácia. Inflácia je rast cenovej hladiny, pri ktorom peniaze strácajú kúpnu silu.</p><div class="grid"><div class="card c1"><h3>Príklad s mzdou</h3><p>Mzda +4 %, ceny +7 %: reálna kúpna sila klesne približne o 3 percentuálne body.</p></div><div class="card c2"><h3>Prečo na tom záleží</h3><p>Vysoká inflácia komplikuje plánovanie a znehodnocuje úspory.</p></div><div class="card c4"><h3>Deflácia</h3><p>Dlhodobý pokles cien vedie k odkladaniu nákupov a investícií.</p></div></div>
+</section>
+
+<section class="slide">
+  <h2>C. Vysoká zamestnanosť: tri typy nezamestnanosti</h2>
+  <div class="grid">
+    <div class="card c1"><h3>Frikčná</h3><p>Ľudia menia prácu alebo hľadajú prvé zamestnanie. Je prirodzená.</p></div>
+    <div class="card c2"><h3>Štrukturálna</h3><p>Zručnosti nesedia s požiadavkami trhu. Rieši ju rekvalifikácia.</p></div>
+    <div class="card c3"><h3>Cyklická</h3><p>Vzniká pri útlme, keď firmy prepúšťajú.</p></div>
+  </div>
+  <p>Cieľom nie je nulová nezamestnanosť za každú cenu. Štát najmä bojuje proti cyklickej a zmierňuje štrukturálnu.</p>
+</section>
+
+<section class="slide">
+<h2>D. Vonkajšia ekonomická rovnováha</h2><p>Udržateľné vzťahy ekonomiky so zahraničím.</p><div class="grid"><div class="card c1"><h3>Čo sa sleduje</h3><p>Vývoz a dovoz, bežný účet platobnej bilancie, zahraničné zadlženie.</p></div><div class="card c3"><h3>Slovensko</h3><p>Vyvážame autá, stroje a služby. Dovážame energie, suroviny a výrobky.</p></div><div class="card c2"><h3>Pozor</h3><p>Obchodný deficit nie je automaticky katastrofa. Záleží na príčinách, financovaní a udržateľnosti.</p></div></div>
+</section>
+
+<section class="slide">
+<h2>E. Ďalšie spoločenské ciele</h2><div class="grid"><div class="card c1"><h3>Rozdelenie príjmov</h3><p>Dane, dávky a verejné služby zmierňujú rozdiely.</p></div><div class="card c2"><h3>Verejné financie</h3><p>Príjmy, výdavky a dlh musia byť dlhodobo zvládnuteľné.</p></div><div class="card c3"><h3>Životné prostredie</h3><p>Energetická efektívnosť, ekologická doprava, menej znečistenia.</p></div><div class="card c4"><h3>Regionálny rozvoj</h3><p>Infraštruktúra, vzdelávanie a investície do slabších regiónov.</p></div></div>
+</section>
+
+<section class="slide">
+  <h2>Magický štvoruholník</h2>
+  <div class="two">
+    <div>
+      <p>Štyri vrcholy sú štyri ciele. Pri inflácii a nezamestnanosti sú osi obrátené, aby „von“ vždy znamenalo „lepšie“.</p>
+      <p style="margin-top:1.5vh">Prerušovaný tvar je ideál, žltý tvar je skutočná krajina. Zlepšenie jedného vrcholu často stiahne iný.</p>
+    </div>
+    <svg viewBox="0 0 400 320" role="img" aria-label="Štvoruholník so štyrmi cieľmi: ideálny tvar a skutočný tvar krajiny">
+      <rect class="gf" x="4" y="4" width="392" height="312" rx="18"/>
+      <line class="gd" x1="200" y1="40" x2="200" y2="280"/><line class="gd" x1="60" y1="160" x2="340" y2="160"/>
+      <polygon class="gi" points="200,40 340,160 200,280 60,160"/>
+      <polygon class="gr" points="200,95 300,160 200,215 110,160"/>
+      <text class="gt" x="200" y="30" font-size="15" text-anchor="middle">Rast HDP</text>
+      <text class="gt" x="200" y="304" font-size="15" text-anchor="middle">Vonkajšia rovnováha</text>
+      <text class="gt" x="14" y="144" font-size="14">Zamestnanosť</text>
+      <text class="gt" x="386" y="144" font-size="14" text-anchor="end">Cenová stabilita</text>
+    </svg>
+  </div>
+  <p style="font-size:clamp(.95rem,1.3vw,1.15rem)">Plocha je len názorná pomôcka. Bez rovnakých mierok sa dva grafy objektívne porovnať nedajú.</p>
+</section>
+
+<section class="slide">
+<h2>Existujú ideálne percentá?</h2><div class="grid"><div class="card c1"><h3>Rast a práca</h3><p>Nie. Žiaduce hodnoty závisia od štruktúry a situácie krajiny.</p></div><div class="card c2"><h3>Inflácia</h3><p>ECB má symetrický cieľ 2 % v strednodobom horizonte.</p></div><div class="card c3"><h3>Zahraničie</h3><p>Hodnotí sa udržateľnosť, nie nulové saldo každý rok.</p></div><div class="card c4"><h3>Viac cieľov</h3><p>Existuje aj „päťuholník“ a „šesťuholník“ s prostredím a rozdelením príjmov.</p></div></div>
+</section>
+
+<section class="slide">
+  <h2>Slovensko a Česko v roku 2025</h2>
+  <div class="grid"><div class="card c1"><h3>Rast reálneho HDP</h3><p>Slovensko 0,9 %<br>Česko 2,6 %</p></div><div class="card c2"><h3>Inflácia (HICP)</h3><p>Slovensko 4,2 %<br>Česko 2,3 %</p></div><div class="card c3"><h3>Nezamestnanosť</h3><p>Slovensko 5,4 %<br>Česko 2,8 %</p></div><div class="card c4"><h3>Bežný účet (% HDP)</h3><p>Slovensko −3,6 %<br>Česko +0,7 %</p></div></div>
+  <p class="src">Zdroje: Európska komisia, Štatistický úrad SR, ministerstvo financií ČR, MMF, OECD. Údaje za rok 2025, môžu sa neskôr upraviť.</p>
+</section>
+
+<section class="slide">
+  <h2>Magické štvoruholníky: Slovensko a Česko</h2>
+  <div class="two2"><div><p style="font-weight:800;text-align:center;max-width:none">Slovensko 2025</p><svg viewBox="0 0 400 320" role="img" aria-label="Magický štvoruholník: Slovensko 2025">
+<rect class="gf" x="4" y="4" width="392" height="312" rx="18"/>
+<line class="gd" x1="200" y1="40" x2="200" y2="280"/><line class="gd" x1="60" y1="160" x2="340" y2="160"/>
+<polygon class="gi" points="200,40 340,160 200,280 60,160"/>
+<polygon class="gr" points="200,133 263,160 200,172 120,160"/>
+<text class="gh" x="200" y="26" font-size="14" text-anchor="middle">Rast HDP 0,9 %</text>
+<text class="gh" x="200" y="306" font-size="14" text-anchor="middle">Bežný účet −3,6 % HDP</text>
+<text class="gh" x="12" y="146" font-size="13">Nezamestnanosť 5,4 %</text>
+<text class="gh" x="388" y="146" font-size="13" text-anchor="end">Inflácia 4,2 %</text>
+</svg></div><div><p style="font-weight:800;text-align:center;max-width:none">Česko 2025</p><svg viewBox="0 0 400 320" role="img" aria-label="Magický štvoruholník: Česko 2025">
+<rect class="gf" x="4" y="4" width="392" height="312" rx="18"/>
+<line class="gd" x1="200" y1="40" x2="200" y2="280"/><line class="gd" x1="60" y1="160" x2="340" y2="160"/>
+<polygon class="gi" points="200,40 340,160 200,280 60,160"/>
+<polygon class="gc" points="200,82 330,160 200,259 74,160"/>
+<text class="gh" x="200" y="26" font-size="14" text-anchor="middle">Rast HDP 2,6 %</text>
+<text class="gh" x="200" y="306" font-size="14" text-anchor="middle">Bežný účet +0,7 % HDP</text>
+<text class="gh" x="12" y="146" font-size="13">Nezamestnanosť 2,8 %</text>
+<text class="gh" x="388" y="146" font-size="13" text-anchor="end">Inflácia 2,3 %</text>
+</svg></div></div>
+  <p class="src">Prerušovaný tvar je ideál. Mierky sú didaktické: rast 0 až 4 %, inflácia 6 % až 2 %, nezamestnanosť 10 % až 2 %, bežný účet ±4 % až 0 % HDP. Čím ďalej od stredu, tým lepšie.</p>
+</section>
+
+<section class="slide">
+  <h2>Čo z toho vidno?</h2>
+  <div class="grid"><div class="card c4"><h3>Slovensko</h3><p>Slabý rast 0,9 % pri konsolidácii verejných financií, inflácia 4,2 % nad cieľom ECB a bežný účet v deficite.</p></div><div class="card c1"><h3>Česko</h3><p>Rast 2,6 %, nižšia inflácia a veľmi nízka nezamestnanosť pri miernom prebytku bežného účtu.</p></div><div class="card c3"><h3>Menová politika</h3><p>Slovensko má euro a rozhoduje ECB. Česko má vlastnú menu a koruna je v rukách ČNB.</p></div></div>
+  <p class="q">Prečo je slovenský tvar menší? Ktoré nástroje by ste použili a čo by to obetovalo?</p>
+</section>
+
+<section class="slide">
+  <h2>Prečo „magický“? Ciele si konkurujú</h2>
+  <div class="grid">
+    <div class="card c1"><h3>Rast vs. ceny</h3><p>Silný dopyt zvýši zamestnanosť, ale pri plných kapacitách aj ceny.</p></div>
+    <div class="card c2"><h3>Dane vs. rast</h3><p>Vyššie dane znížia deficit, ale ubudne príjem domácností a investícií.</p></div>
+    <div class="card c3"><h3>Rast vs. dovoz</h3><p>Vyššia spotreba zvyšuje dovoz a zhoršuje bežný účet.</p></div>
+    <div class="card c4"><h3>Sadzby</h3><p>Vyššie úroky tlmia infláciu, ale aj úvery a zamestnanosť.</p></div>
+  </div>
+  <p class="q">Diskusia: Rýchly rast, alebo najnižšia inflácia? Čo by ste uprednostnili vo vláde a prečo?</p>
+</section>
+
+<section class="slide">
+<h2>Zhrnutie 1. hodiny</h2><p>Dokončite vetu: <b>„Štát uskutočňuje hospodársku politiku preto, aby…“</b></p><div><span class="pill">Rast</span><span class="pill">Cenová stabilita</span><span class="pill">Zamestnanosť</span><span class="pill">Vonkajšia rovnováha</span></div><p class="q">Na lístok napíšte jeden cieľ a príklad, ako môže byť v konflikte s iným cieľom.</p>
+</section>
+
+<section class="slide">
+<p class="tag">2. hodina</p><h2>Opakovanie</h2><div class="grid"><div class="card c1"><p>Čo je hospodárska politika?</p></div><div class="card c2"><p>Ktoré sú štyri základné ciele?</p></div><div class="card c3"><p>Kto rozhoduje o štátnom rozpočte?</p></div><div class="card c4"><p>Kto určuje menovú politiku v eurozóne?</p></div></div>
+</section>
+
+<section class="slide">
+  <h2>Fiškálna politika: dane a výdavky</h2>
+  <div class="grid">
+    <div class="card c1"><h3>Dane</h3><p>Daň z príjmov, DPH, spotrebné dane.</p></div>
+    <div class="card c2"><h3>Výdavky</h3><p>Cesty, školy, nemocnice, obrana.</p></div>
+    <div class="card c3"><h3>Transfery</h3><p>Dôchodky, dávky v nezamestnanosti, rodinné dávky.</p></div>
+    <div class="card c4"><h3>Dotácie</h3><p>Podpora vybraných činností a skupín.</p></div>
+  </div>
+  <p><b>Expanzívna:</b> viac výdavkov alebo nižšie dane. Pomáha pri útlme, riziko je deficit, dlh a inflácia.</p>
+  <p><b>Reštriktívna:</b> menej výdavkov alebo vyššie dane. Zlepší financie, riziko je slabší rast.</p>
+</section>
+
+<section class="slide">
+<h2>Expanzívna a reštriktívna fiškálna politika</h2><div class="grid"><div class="card c1"><h3>Expanzívna</h3><p>Štát zvyšuje výdavky alebo znižuje dane a podporuje aktivitu. Používa sa pri útlme. Riziko: deficit, dlh, inflácia.</p></div><div class="card c4"><h3>Reštriktívna</h3><p>Štát znižuje výdavky alebo zvyšuje dane, tlmí dopyt a zlepšuje financie. Riziko: slabší rast.</p></div></div><p class="tag">Príklad: recesia</p><div class="chain"><div class="card c2"><p>Štát opraví školy a cesty</p></div><span class="arr">→</span><div class="card c2"><p>Stavebné firmy dostanú zákazky</p></div><span class="arr">→</span><div class="card c2"><p>Zamestnajú ľudí</p></div><span class="arr">→</span><div class="card c2"><p>Ľudia míňajú v obchodoch</p></div></div>
+</section>
+
+<section class="slide">
+  <h2>Stabilizátory a rozpočtové pravidlá</h2>
+  <div class="grid">
+    <div class="card c1"><h3>Automatické stabilizátory</h3><p>Pôsobia samy: pri útlme klesajú dane a rastú dávky v nezamestnanosti.</p></div>
+    <div class="card c2"><h3>Diskrečné opatrenia</h3><p>Vedomé rozhodnutia vlády a parlamentu, napríklad nový investičný program.</p></div>
+    <div class="card c3"><h3>Maastricht</h3><p>Deficit do 3 % HDP a dlh do 60 % HDP.</p></div>
+    <div class="card c4"><h3>Dlhová brzda</h3><p>Slovenský zákon, ktorý pri vysokom dlhu vynúti úsporné opatrenia.</p></div>
+  </div>
+  <p class="q">Opatrenia pôsobia s oneskorením. Pomoc v zlom čase môže výkyv zosilniť.</p>
+</section>
+
+<section class="slide">
+  <h2>Menová politika</h2>
+  <p>V eurozóne ju vykonáva Eurosystém: ECB a národné centrálne banky vrátane NBS.</p>
+  <div class="grid">
+    <div class="card c1"><h3>Kľúčové sadzby</h3><p>Ovplyvňujú cenu úverov pre banky aj klientov.</p></div>
+    <div class="card c2"><h3>Voľný trh</h3><p>Centrála bankám likviditu dodá alebo stiahne.</p></div>
+    <div class="card c3"><h3>Minimálne rezervy</h3><p>Časť zdrojov, ktorú musia banky držať.</p></div>
+  </div>
+  <p><b>Reštriktívna:</b> vyššie sadzby tlmia infláciu, ale zdražia hypotéky a investície. <b>Expanzívna:</b> nižšie sadzby podporia úvery a spotrebu.</p>
+</section>
+
+<section class="slide">
+<h2>Ako pôsobí zvýšenie sadzieb ECB</h2><div class="chain"><div class="card c3"><p>ECB zvýši úrokové sadzby</p></div><span class="arr">→</span><div class="card c3"><p>Úvery a hypotéky zdražejú</p></div><span class="arr">→</span><div class="card c3"><p>Domácnosti nakupujú menej, firmy odkladajú investície</p></div><span class="arr">→</span><div class="card c3"><p>Dopyt klesá a rast cien sa spomaľuje</p></div></div><p class="q">Účinok sa prejaví postupne a nie rovnako vo všetkých prípadoch.</p>
+</section>
+
+<section class="slide">
+<h2>Príjmová (dôchodková) politika</h2><p>Dôchodok tu znamená príjem vo všeobecnosti, nie penziu. Ide o vývoj miezd a príjmov obyvateľstva.</p><div class="grid"><div class="card c1"><h3>Nástroje</h3><p>Minimálna mzda, kolektívne vyjednávanie vo verejnom sektore, dane a odvody, sociálne transfery.</p></div><div class="card c2"><h3>Zvýšenie minimálnej mzdy</h3><p>Vyšší príjem pre časť zamestnancov, ale vyššie náklady firiem v odvetviach s nízkymi mzdami.</p></div></div>
+</section>
+
+<section class="slide">
+<h2>Zahraničnoobchodná politika</h2><p>Opatrenia, ktorými štát a medzinárodné inštitúcie ovplyvňujú obchod so zahraničím.</p><div class="grid"><div class="card c3"><h3>Nástroje</h3><p>Podpora exportu, obchodné dohody, clá, dovozné obmedzenia.</p></div><div class="card c1"><h3>Dohoda</h3><p>Uľahčí vývoz výrobkov.</p></div><div class="card c4"><h3>Clo</h3><p>Chráni domácich výrobcov, ale zdražuje dovoz spotrebiteľom a firmám.</p></div><div class="card c2"><h3>Slovensko v EÚ</h3><p>Obchodnú politiku voči tretím krajinám vedie EÚ, nie samotné Slovensko.</p></div></div>
+</section>
+
+<section class="slide">
+  <h2>Ďalšie politiky</h2>
+  <div class="grid">
+    <div class="card c1"><h3>Príjmová</h3><p>Mzdy a príjmy: minimálna mzda, odvody, transfery. Nejde len o penzie.</p></div>
+    <div class="card c2"><h3>Zahraničnoobchodná</h3><p>Clá, dohody, podpora exportu. Voči tretím krajinám ju vedie EÚ.</p></div>
+    <div class="card c3"><h3>Zamestnanosti</h3><p>Rekvalifikácie a príspevky na zamestnávanie.</p></div>
+    <div class="card c4"><h3>Sociálna, environmentálna, regionálna</h3><p>Dávky, zelené dane, rozvoj regiónov.</p></div>
+  </div>
+  <p class="q">Je vyššia minimálna mzda výhodná pre každého zamestnanca aj zamestnávateľa?</p>
+</section>
+
+<section class="slide">
+  <h2>Priame a nepriame zásahy</h2>
+  <div class="grid">
+    <div class="card c3"><h3>Priame</h3><p>Záväzné pravidlá alebo priame služby: bezpečnostné normy, povinná školská dochádzka, verejné zdravotníctvo.</p></div>
+    <div class="card c2"><h3>Nepriame</h3><p>Zmena stimulov, rozhodnutie ostáva na ľuďoch a firmách: daňové úľavy, dotácie, ekologické dane.</p></div>
+  </div>
+  <p class="q">Je dotácia firme priamy alebo nepriamy zásah? Spravidla nepriamy, finančný stimul.</p>
+</section>
+
+<section class="slide">
+  <h2>Aktivita: Ste hospodárska rada vlády</h2>
+  <p>Krajina čelí spomaleniu rastu. Firmy odkladajú investície, nezamestnanosť rastie, domácnosti šetria. Štát má deficit a ceny sú stále zvýšené.</p>
+  <p><b>V skupine navrhnite 3 opatrenia.</b> Pri každom určte:</p>
+  <div>
+    <span class="pill">1 Ktorý cieľ podporuje</span>
+    <span class="pill">2 Aký druh politiky</span>
+    <span class="pill">3 Komu pomôže</span>
+    <span class="pill">4 Aké je riziko</span>
+  </div>
+  <p class="q">Pozor na dilemu: deficit aj ceny obmedzujú expanzívnu politiku a sadzby vláda nemení.</p>
+</section>
+
+<section class="slide">
+  <h2>Rýchle priraďovanie</h2>
+  <p>Aký druh politiky je to?</p>
+  <div class="grid">
+    <div class="card c1"><p>Štát zvýši výdavky na výstavbu ciest.</p></div>
+    <div class="card c2"><p>ECB zvýši kľúčové úrokové sadzby.</p></div>
+    <div class="card c3"><p>Zmenia sa pravidlá minimálnej mzdy.</p></div>
+    <div class="card c4"><p>Obchodná dohoda uľahčí vývoz.</p></div>
+    <div class="card c1"><p>Príspevok na rekvalifikáciu uchádzačov o prácu.</p></div>
+  </div>
+  <p style="font-size:clamp(.95rem,1.3vw,1.15rem)">Odpovede: fiškálna, menová, príjmová, zahraničnoobchodná, politika zamestnanosti.</p>
+</section>
+
+<section class="slide">
+<h2>Kontrolné otázky</h2><div class="two2"><ol><li>Vysvetlite pojem hospodárska politika štátu.</li><li>Vymenujte štyri základné ciele.</li><li>Čo je fiškálna politika? Dva nástroje.</li><li>Expanzívna vs. reštriktívna politika?</li></ol><ol start="5"><li>Kto rozhoduje o menovej politike v eurozóne?</li><li>Príklad príjmovej politiky.</li><li>Nástroj zahraničnoobchodnej politiky.</li><li>Prečo sa ciele dostávajú do konfliktu?</li></ol></div>
+</section>
+
+<section class="slide dark">
+  <h2>🎁 Čo si zapamätať</h2>
+  <div>
+    <span class="pill">Štyri ciele: rast, ceny, zamestnanosť, zahraničie</span>
+    <span class="pill">Ciele si môžu konkurovať</span>
+    <span class="pill">Fiškálna politika: dane a výdavky</span>
+    <span class="pill">Menovú politiku určuje ECB</span>
+    <span class="pill">Každé opatrenie má vedľajší účinok</span>
+  </div>
+  <p style="font-weight:600;margin-top:2vh">Ktorý nástroj by ste použili ako prvý a prečo?</p>
+<span class="sf" style="left:8vw;animation-delay:-0s">❄</span><span class="sf" style="left:30vw;animation-delay:-4s">❄</span><span class="sf" style="left:55vw;animation-delay:-7s">❄</span><span class="sf" style="left:78vw;animation-delay:-2s">❄</span><span class="sf" style="left:92vw;animation-delay:-6s">❄</span></section>
+
+<div class="bar" id="bar"></div>
+<div class="nav" id="nav">
+  <span id="count"></span>
+  <button id="prev" aria-label="Predchádzajúci slajd">&#8592;</button>
+  <button id="next" aria-label="Ďalší slajd">&#8594;</button>
+</div>
+
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;
+const nav=document.getElementById('nav');
+function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,k)=>e.classList.toggle('on',k===i));
+document.getElementById('bar').style.width=((i+1)/s.length*100)+'%';
+document.getElementById('count').textContent=(i+1)+' / '+s.length;
+nav.classList.toggle('ond',s[i].classList.contains('dark'));}
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('prev').onclick=()=>go(i-1);
+const themes=['light','dark','contrast'];
+const tb=[...document.querySelectorAll('.theme button')];
+function setTheme(t){document.documentElement.dataset.theme=t;
+tb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+try{localStorage.setItem('hp-theme',t)}catch(e){}}
+tb.forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
+let saved;try{saved=localStorage.getItem('hp-theme')}catch(e){}
+setTheme(themes.includes(saved)?saved:'light');
+addEventListener('keydown',e=>{
+if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}
+if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);
+if(e.key==='t'||e.key==='T'){setTheme(themes[(themes.indexOf(document.documentElement.dataset.theme)+1)%3])}});
+go(0);
+</script>
+</body>
+</html>
